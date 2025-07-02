@@ -8,7 +8,7 @@
 
 ## Early access
 
-The June 2025 release is an early access release. Most apps will be fine to adopt React Router. If you encounter issues [please provide feedback](https://community.shopify.dev/c/shopify-cli-libraries/14).
+The July 2025 release is an early access release. Most apps will be fine to adopt React Router. If you encounter issues [please provide feedback](https://community.shopify.dev/c/shopify-cli-libraries/14).
 
 ## Why upgrade
 
