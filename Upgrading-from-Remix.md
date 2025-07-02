@@ -28,7 +28,7 @@ Some features with very low adoption are being removed from the RR package. Don'
 
 If you don't use REST you can skip this section.
 
-We previously communicated we are [all in on GraphQL](https://www.shopify.com/ca/partners/blog/all-in-on-graphql) and added a [future flag to the Remix package to remove REST](https://github.com/Shopify/shopify-app-js/blob/main/packages/apps/shopify-app-remix/CHANGELOG.md#minor-changes-3). We have removed REST from the RR package. Most apps do not
+We previously communicated we are [all in on GraphQL](https://www.shopify.com/ca/partners/blog/all-in-on-graphql) and added a [future flag to the Remix package to remove REST](https://github.com/Shopify/shopify-app-js/blob/main/packages/apps/shopify-app-remix/CHANGELOG.md#minor-changes-3). We have removed REST from the RR package.
 
 You can either migrate to GraphQL, or [use the REST client directly](https://github.com/Shopify/shopify-app-js/tree/main/packages/api-clients/admin-api-client#rest-client).
 
