@@ -4,7 +4,7 @@
 
 - **What is released?**: [A new package](https://shopify.dev/docs/api/shopify-app-react-router) & [template](https://github.com/Shopify/shopify-app-template-react-router)
 - **Polaris Web components:** RR package is all-in on Polaris WC. These work nicely with React.
-- **A simpler package**: REST, non-embedded support and `AppProxyForm` have low adoption and will not be ported from Remix.
+- **A simpler package**: REST, non-embedded and `AppProxyForm` have low adoption and won't be ported from Remix.
 
 ## Early access
 
