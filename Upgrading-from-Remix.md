@@ -1,0 +1,505 @@
+# Upgrading to React Router from Remix
+
+## TLDR
+
+- **What is released?**: [A new package](https://shopify.dev/docs/api/shopify-app-react-router) & [template](https://github.com/Shopify/shopify-app-template-react-router)
+- **Polaris Web components:** RR package is all-in on Polaris WC. It works nicely with React.
+- **The RR package is getting simpler**: REST, non-embedded support and `AppProxyForm` have low adoption and will be removed.
+
+## Early access
+
+The June 2025 release is an early access release. Most apps will be fine to adopt React Router. If you encounter issues [please provide feedback](https://community.shopify.dev/c/shopify-cli-libraries/14).
+
+## Why upgrade
+
+**It's very similar:** The RR package is a fork of the Remix package and the most commonly used API's are not changing.
+
+**Detailed migration:** We're detailing each step and providing example migration branches. As we migrate more apps we'll improve this guide even more.
+
+**Polaris Web Components:** The RR package uses Polaris Web Components, which automatically match Shopify's admin design and update as the platform evolves. This provides merchants with a consistent experience, reduces your maintenance overhead, and allows you to focus on core business functionality. These components share APIs with other Shopify surfaces, simplifying development.
+
+**Limited Remix V3 Support:** The RR template will be prioritized over the Remix template. Support for the Remix package in its current state will be limited to critical security issues.
+
+## We're removing some features
+
+Some features with very low adoption are being removed from the RR package. Don't worry: Most Remix apps don't use these features and there are alternatives. These features will still be supported by Shopify, they just won't be part of the RR package.
+
+### REST
+
+If you don't use REST you can skip this section.
+
+We previously communicated we are [all in on GraphQL](https://www.shopify.com/ca/partners/blog/all-in-on-graphql) and added a [future flag to the Remix package to remove REST](https://github.com/Shopify/shopify-app-js/blob/main/packages/apps/shopify-app-remix/CHANGELOG.md#minor-changes-3). We have removed REST from the RR package. Most apps do not
+
+You can either migrate to GraphQL, or [use the REST client directly](https://github.com/Shopify/shopify-app-js/tree/main/packages/api-clients/admin-api-client#rest-client).
+
+Most Remix apps do not use REST and are unaffected by this change.
+
+### Non-embedded support
+
+If you don't know what this means, your app is probably embedded. You can skip this section if your app is embedded.
+
+Around 2% of Remix apps render in a separate tab or window (Non-embedded). This merchant UX is not as good so we are dropping support for this in the RR package. If your app is not embedded you can migrate to embedded, or stay on the Remix package.
+
+Around 98% of Remix apps are unaffected by this change.
+
+### Auth-code flow
+
+If your app was created after January 25th 2024 and remained embedded, or if your adopted the [`unstable_newEmbeddedAuthStrategy` future flag](https://github.com/Shopify/shopify-app-template-remix/blob/main/app/shopify.server.ts#L20) you can skip this section.
+
+Let's explain 2 auth strategies:
+
+- **Auth Code flow**: This is our legacy mechanism. It supports non-embedded & embedded. It has an inferior merchant UX. It is enabled if the [`unstable_newEmbeddedAuthStrategy` future flag](https://github.com/Shopify/shopify-app-template-remix/blob/main/app/shopify.server.ts#L20) is not true
+- **Shopify managed install**: This uses token exchange and is our default. It has a much superior merchant UX. It is enabled if the [`unstable_newEmbeddedAuthStrategy` future flag](https://github.com/Shopify/shopify-app-template-remix/blob/main/app/shopify.server.ts#L20) is true.
+
+If your app is embedded, you should enable the `unstable_newEmbeddedAuthStrategy` flag before migrating to RR. If your app is not embedded, please see the previous section.
+
+Most Remix apps are unaffected by this change.
+
+### Remove AppProxyForm
+
+If your app does not use [AppProxyForm](https://shopify.dev/docs/api/shopify-app-remix/v3/app-proxy-components/appproxyform), you can skip this section.
+
+If your app uses [AppProxyForm](https://shopify.dev/docs/api/shopify-app-remix/v3/app-proxy-components/appproxyform), you should switch to using lowercase `<form>`, rather than `<AppProxyForm/>`. If this change causes you issues [please provide feedback](https://community.shopify.dev/c/shopify-cli-libraries/14) so we can understand your use case.  There may be better solutions like [Customer Account Extensions](https://shopify.dev/docs/api/customer-account-ui-extensions).
+
+A very small percent of Remix apps are affected by this change.
+
+## Starting a new RR Shopify app
+
+You can create a new Shopify app that uses React Router using this command:
+
+```bash
+shopify app init --template=https://github.com/Shopify/shopify-app-template-react-router
+```
+
+Please see the [CLI documentation](https://shopify.dev/docs/apps/build/cli-for-apps) for more information.
+
+## Migrating a Remix Shopify app
+
+If you prefer to see all the changes we've prepared 2 migration branches:
+
+- Most apps can use the [RR App template migration branch](https://github.com/Shopify/shopify-app-template-react-router/pull/1)
+- Use the [QR Code Example migration branch](https://github.com/Shopify/example-app--qr-code--remix/pull/27) if you don't have the `vite.config` file.
+
+Detailed instructions follow below
+
+### Adopt Vite
+
+If your app was created after February 21st 2024, or you have already adopted Vite, you can skip this section.
+
+If your app was created before February 21st 2024, you may need to adopt Vite. Here are some resources to follow:
+
+- [Migrate your Remix app to Vite](https://github.com/Shopify/shopify-app-template-remix/wiki/Migrate-your-Remix-app-to-Vite) explains how to migrate a Shopify Remix app to Vite.
+- [This commit](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/38e25acce0c0979c19ecb899235eac28d17332ed) shows how to apply these changes.
+- [The official docs](https://remix.run/docs/en/main/start/future-flags#adopt-the-vite-plugin) that describe this change.
+
+### Adopt future flags
+
+These steps are described in the [official Remix future flags guide](https://remix.run/docs/en/main/start/future-flags).
+
+Depending on when your app was created, you may be able to skip some of these steps:
+
+1. Remove `installGlobals`:
+
+  `vite.config.ts`
+
+  ```diff
+  - import { installGlobals } from "@remix-run/node";
+  - installGlobals({ nativeFetch: true });
+  ```
+
+  `package.json`
+
+  ```diff
+   "engines": {
+  -    "node": "^18.20 || ^20.10 || >=21.0.0"
+  +    "node": ">=20.10"
+   },
+  ```
+
+  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/57d0d368bbecd20b007bf57a22ca84e8268fb06d)
+
+2. Update the tsconfig:
+
+  `tsconfig.json`
+
+  ```diff
+  -  "types": ["node"]
+  +  "types": ["@remix-run/node", "vite/client"]
+  ```
+
+  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/726d6ff5a15fa903d949c717975a17c35c2183d1)
+
+3. Adopt `v3_singleFetch`:
+
+  `vite.config.ts`
+
+  ```diff
+   remix({
+      ignoredRouteFiles: ["**/.*"],
+      future: {
+        v3_fetcherPersist: true,
+        v3_relativeSplatPath: true,
+        v3_throwAbortReason: true,
+        v3_lazyRouteDiscovery: true,
+  +      v3_singleFetch: true,
+        v3_routeConfig: true,
+      },
+    })
+  ```
+
+  Single fetch changes how Response headers are managed. Because Shopify app's frequently send Responses with specific headers you must make sure to always include a headers export in **every** route that calls `authenticate.admin(request)`.
+
+  `/app/routes/**.tsx`
+
+  ```diff
+  + import { boundary } from "@shopify/shopify-app-remix/server";
+  + import type { HeadersFunction } from "@remix-run/node";
+
+   export const loader = async ({ request }: LoaderFunctionArgs) => {
+     await authenticate.admin(request);
+     return null;
+   };
+
+  + export const headers: HeadersFunction = (headersArgs) => {
+  +   return boundary.headers(headersArgs);
+  + };
+  ```
+
+  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bea0106e296214e77f5bc626001b63e34199a529)
+
+4. (Optional) Update silent config by replacing its content:
+
+  `.eslintrc.cjs`
+
+  ```javascript
+  /** @type {import('eslint').Linter.Config} */
+  module.exports = {
+   root: true,
+   parserOptions: {
+     ecmaVersion: 'latest',
+     sourceType: 'module',
+     ecmaFeatures: {
+       jsx: true,
+     },
+   },
+   env: {
+     browser: true,
+     commonjs: true,
+     es6: true,
+   },
+   ignorePatterns: ['!**/.server', '!**/.client'],
+
+   // Base config
+   extends: ['eslint:recommended'],
+
+   overrides: [
+     // React
+     {
+       files: ['**/*.{js,jsx,ts,tsx}'],
+       plugins: ['react', 'jsx-a11y'],
+       extends: [
+         'plugin:react/recommended',
+         'plugin:react/jsx-runtime',
+         'plugin:react-hooks/recommended',
+         'plugin:jsx-a11y/recommended',
+       ],
+       settings: {
+         react: {
+           version: 'detect',
+         },
+         formComponents: ['Form'],
+         linkComponents: [
+           {name: 'Link', linkAttribute: 'to'},
+           {name: 'NavLink', linkAttribute: 'to'},
+         ],
+         'import/resolver': {
+           typescript: {},
+         },
+       },
+     },
+
+     // Typescript
+     {
+       files: ['**/*.{ts,tsx}'],
+       plugins: ['@typescript-eslint', 'import'],
+       parser: '@typescript-eslint/parser',
+       settings: {
+         'import/internal-regex': '^~/',
+         'import/resolver': {
+           node: {
+             extensions: ['.ts', '.tsx'],
+           },
+           typescript: {
+             alwaysTryTypes: true,
+           },
+         },
+       },
+       extends: [
+         'plugin:@typescript-eslint/recommended',
+         'plugin:import/recommended',
+         'plugin:import/typescript',
+       ],
+     },
+
+     // Node
+     {
+       files: ['.eslintrc.cjs'],
+       env: {
+         node: true,
+       },
+     },
+   ],
+  };
+  ```
+
+  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/34214f998de24a000d281d7ee89f3b4da2277f1a)
+
+### Upgrade to React Router
+
+These steps are described in the [official upgrade from Remix guide](https://reactrouter.com/upgrading/remix).
+
+1. Swap to React Router. First run the codemod:
+
+  ```bash
+  npx codemod remix/2/react-router/upgrade && npm install
+  ```
+
+  Now update the `reactRouter()` config to remove future flags:
+
+  `vite.config.ts`
+
+  ```diff
+  - reactRouter({
+  -   ignoredRouteFiles: ["**/.*"],
+  -   future: {
+  -     v3_fetcherPersist: true,
+  -     v3_relativeSplatPath: true,
+  -     v3_throwAbortReason: true,
+  -     v3_lazyRouteDiscovery: true,
+  -     v3_singleFetch: true,
+  -     v3_routeConfig: true,
+  -   },
+  - }),
+  + reactRouter()
+  ```
+
+  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/ad2a4e6fd77d3ae4fd4d15974371e367a8708c81), 99% of which are created by the codemod.
+
+2. Tell the Shopify CLI how to build your app.
+
+  `shopify.web.toml`
+
+  ```diff
+  - name = "remix"
+  + name = "React Router"
+
+  [commands]
+   predev = "npx prisma generate"
+  - dev = "npx prisma migrate deploy && npm exec remix vite:dev"
+  + dev = "npx prisma migrate deploy && npm exec react-router dev"
+  ```
+
+  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bd7435ab89b9baeaff131e4e98d66850fc10f2cc)
+
+3. React Router can automatically generate types for your routes. Let's make sure the app is setup for that now:
+
+  `.gitignore`
+
+  ```diff
+  + # Hide files auto-generated by react router
+  + .react-router/
+  ```
+
+  `env.d.ts`
+
+  ```diff
+  - /// <reference types="@remix-run/node" />
+  + /// <reference types="@react-router/node" />
+  ```
+
+  `tsconfig.json`
+
+  ```diff
+  -  "include": ["env.d.ts", "**/*.ts", "**/*.tsx"],
+  +  "include": ["env.d.ts", "**/*.ts", "**/*.tsx", ".react-router/types/**/*"],
+    "compilerOptions": {
+  -    "types": ["@remix-run/node", "vite/client"]
+  +    "types": ["@react-router/node", "vite/client"],
+  +    "rootDirs": [".", "./.react-router/types"]
+    }
+  ```
+
+  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/commit/a65aa5da055d1c38ab91c81c23f603634b6c94e9)
+
+### Swap Shopify app Remix
+
+Now that React Router is set up it's time to swap `@shopify/shopify-app-remix` for `@shopify/shopify-app-react-router`.
+
+1. Swap dependencies:
+
+  `package.json`
+
+  ```diff
+  - "@shopify/shopify-app-remix": "^3.7.0",
+  + @shopify/shopify-app-react-router": "0.0.0",
+  ```
+
+  `app/shopify.server.ts`
+
+  ```diff
+  - import "@shopify/shopify-app-remix/adapters/node";
+  - import { ApiVersion, AppDistribution, shopifyApp} from "@shopify/shopify-app-remix/server";
+  + import "@shopify/shopify-app-react-router/adapters/node";
+  + import { ApiVersion, AppDistribution, shopifyApp} from "@shopify/shopify-app-react-router/server";
+  ```
+
+  `app/routes/**.tsx`
+
+  ```diff
+  - import { boundary } from "@shopify/shopify-app-remix/server";
+  + import { boundary } from "@shopify/shopify-app-react-router/server";
+  ```
+
+  `app/routes/auth.login/error.server.tsx`
+
+
+  ```diff
+  - import type { LoginError } from "@shopify/shopify-app-remix/server";
+  - import { LoginErrorType } from "@shopify/shopify-app-remix/server";
+  + import type { LoginError } from "@shopify/shopify-app-react-router/server";
+  + import { LoginErrorType } from "@shopify/shopify-app-react-router/server";
+  ```
+
+  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bc33c46dfac3432fbc1d6ef23f694b9278b76c44)
+
+2. Previously the Remix package exported an `AppProvider` that configured App Bridge and Polaris. Given how simple App Bridge has become and how simple Polaris Web Components are, this no longer makes sense. Let's configure App Bridge and Polaris Web Components:
+
+  `app/routes/app.tsx`
+
+  ```diff
+  - import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
+  - export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
+
+  - <AppProvider isEmbeddedApp apiKey={apiKey}>
+  + <AppProvider embedded apiKey={apiKey}>
+  ```
+
+  Make sure to include any custom code you added to `app.tsx` like `NavMenu` items.
+
+  `app/routes/auth.login/route.tsx`
+
+  ```diff
+  import {
+  - AppProvider as PolarisAppProvider,
+   Button,
+   Card,
+   FormLayout,
+   Page,
+   Text,
+   TextField,
+  } from "@shopify/polaris";
+  - import polarisTranslations from "@shopify/polaris/locales/en.json";
+  - import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
+  + import { AppProvider } from "@shopify/shopify-app-react-router/react";
+
+  - export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
+
+  export const loader = async ({ request }: LoaderFunctionArgs) => {
+    const errors = loginErrorMessage(await login(request));
+  -  return { errors, polarisTranslations };
+  +  return { errors };
+  };
+
+  export default function Auth() {
+   return (
+  -   <PolarisAppProvider i18n={loaderData.polarisTranslations}>
+  +   <AppProvider embedded={false}>
+      
+  -   </AppProvider>
+  +   </>
+   );
+  }
+  ```
+
+  `package.json`
+
+   ```diff
+   "dependencies": {
+   +  "@shopify/app-bridge-ui-types": "^0.1.1",
+   },
+   ```
+
+   A [commit that shows these changes](https://github.com/Shopify/shopify-app-template-react-router/commit/eb8a958c9416cf54cfbbef5ee9b8da54c7af8908)
+
+### Upgrade your UI to Polaris Web Components
+
+You are ready to upgrade your UI to Polaris Web Components. 
+
+First update `app/routes/auth.login/route.tsx`
+
+```diff
+- import {
+-  Button,
+-  Card,
+-  FormLayout,
+-  Page,
+-  Text,
+-  TextField,
+- } from "@shopify/polaris";
+
+export default function Auth() {More actions
+ const loaderData = useLoaderData<typeof loader>();
+ const actionData = useActionData<typeof action>();
+ const [shop, setShop] = useState("");
+ const { errors } = actionData || loaderData;
+
+ return (
+  <AppProvider embedded={false}>
+-    <Page>Add commentMore actions
+-      <Card>
+-        <Form method="post">
+-          <FormLayout>
+-            <Text variant="headingMd" as="h2">
+-              Log in
+-            </Text>
+-            <TextField
+-              type="text"
+-              name="shop"
+-              label="Shop domain"
+-              helpText="example.myshopify.com"
+-              value={shop}
+-              onChange={setShop}
+-              autoComplete="on"
+-              error={errors.shop}
+-            />
+-            <Button submit>Log in</Button>
+-          </FormLayout>
+-        </Form>
+-      </Card>
+-    </Page>
++  <s-page>Add commentMore actions
++    <Form method="post">
++      <s-section heading="Log in">
++        <s-text-field
++          type="text"
++          name="shop"
++          label="Shop domain"
++          helpText="example.myshopify.com"
++          value={shop}
++          onChange={setShop}
++          autoComplete="on"
++          error={errors.shop}
++        ></s-text-field>
++        <s-button submit>Log in</s-button>
++      </s-section>
++    </Form>
+  </s-page>
+</AppProvider>
+)
+```
+
+Then upgrade your custom UI to Polaris Web components. Some resource to help:
+
+- [Polaris Web Components](https://shopify.dev/docs/api/app-home/using-polaris-components#custom-layout)
+- [Upgrading the QR Code example app](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/e66466f5f6da5f183e60b104021cd6be81672203) from Polaris React to Polaris Web Components.
+- [Upgrading the App template](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/f41a58098bee5044bf8c608bbf7392c35a3d7927) from Polaris React to Polaris Web Components.
