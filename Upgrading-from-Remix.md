@@ -3,7 +3,7 @@
 ## TLDR
 
 - **What is released?**: [A new package](https://shopify.dev/docs/api/shopify-app-react-router) & [template](https://github.com/Shopify/shopify-app-template-react-router)
-- **Polaris Web components:** RR package is all-in on Polaris WC. These work nicely with React.
+- **Polaris web components:** RR package is all-in on [Polaris web components](https://shopify.dev/docs/api/app-home/using-polaris-components). These work nicely with React.
 - **A simpler package**: REST, non-embedded and `AppProxyForm` have low adoption and won't be ported from Remix.
 
 ## Early access
@@ -16,7 +16,7 @@ The July 2025 release is an early access release. Most apps will be fine to adop
 
 **Detailed migration:** We're detailing each step and providing example migration branches. As we migrate more apps we'll improve this guide even more.
 
-**Polaris Web Components:** The RR package uses Polaris Web Components, which automatically match Shopify's admin design and update as the platform evolves. This provides merchants with a consistent experience, reduces your maintenance overhead, and allows you to focus on core business functionality. These components share APIs with other Shopify surfaces, simplifying development.
+**Polaris Web Components:** The RR package uses [Polaris Web Components](https://shopify.dev/docs/api/app-home/using-polaris-components), which automatically match Shopify's admin design and update as the platform evolves. This provides merchants with a consistent experience, reduces your maintenance overhead, and allows you to focus on core business functionality. These components share APIs with other Shopify surfaces, simplifying development.
 
 **Limited Remix V3 Support:** The RR template will be prioritized over the Remix template. Support for the Remix package in its current state will be limited to critical security issues.
 
@@ -500,6 +500,6 @@ export default function Auth() {More actions
 
 Then upgrade your custom UI to Polaris Web components. Some resource to help:
 
-- [Polaris Web Components](https://shopify.dev/docs/api/app-home/using-polaris-components#custom-layout)
+- [Polaris web components](https://shopify.dev/docs/api/app-home/using-polaris-components#custom-layout)
 - [Upgrading the QR Code example app](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/e66466f5f6da5f183e60b104021cd6be81672203) from Polaris React to Polaris Web Components.
 - [Upgrading the App template](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/f41a58098bee5044bf8c608bbf7392c35a3d7927) from Polaris React to Polaris Web Components.
