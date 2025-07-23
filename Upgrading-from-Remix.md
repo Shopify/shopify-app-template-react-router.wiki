@@ -120,139 +120,139 @@ Depending on when your app was created, you may be able to skip some of these st
 
 2. Update the tsconfig:
 
-  `tsconfig.json`
+   `tsconfig.json`
 
-  ```diff
-  -  "types": ["node"]
-  +  "types": ["@remix-run/node", "vite/client"]
-  ```
+   ```diff
+   -  "types": ["node"]
+   +  "types": ["@remix-run/node", "vite/client"]
+   ```
 
-  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/726d6ff5a15fa903d949c717975a17c35c2183d1)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/726d6ff5a15fa903d949c717975a17c35c2183d1)
 
 3. Adopt `v3_singleFetch`:
 
-  `vite.config.ts`
+   `vite.config.ts`
 
-  ```diff
-   remix({
-      ignoredRouteFiles: ["**/.*"],
-      future: {
-        v3_fetcherPersist: true,
-        v3_relativeSplatPath: true,
-        v3_throwAbortReason: true,
-        v3_lazyRouteDiscovery: true,
-  +      v3_singleFetch: true,
-        v3_routeConfig: true,
-      },
-    })
-  ```
+   ```diff
+    remix({
+       ignoredRouteFiles: ["**/.*"],
+       future: {
+         v3_fetcherPersist: true,
+         v3_relativeSplatPath: true,
+         v3_throwAbortReason: true,
+         v3_lazyRouteDiscovery: true,
+   +      v3_singleFetch: true,
+         v3_routeConfig: true,
+       },
+     })
+   ```
 
-  Single fetch changes how Response headers are managed. Because Shopify app's frequently send Responses with specific headers you must make sure to always include a headers export in **every** route that calls `authenticate.admin(request)`.
+   Single fetch changes how Response headers are managed. Because Shopify app's frequently send Responses with specific headers you must make sure to always include a headers export in **every** route that calls `authenticate.admin(request)`.
 
-  `/app/routes/**.tsx`
+   `/app/routes/**.tsx`
 
-  ```diff
-  + import { boundary } from "@shopify/shopify-app-remix/server";
-  + import type { HeadersFunction } from "@remix-run/node";
+   ```diff
+   + import { boundary } from "@shopify/shopify-app-remix/server";
+   + import type { HeadersFunction } from "@remix-run/node";
 
-   export const loader = async ({ request }: LoaderFunctionArgs) => {
-     await authenticate.admin(request);
-     return null;
-   };
+    export const loader = async ({ request }: LoaderFunctionArgs) => {
+      await authenticate.admin(request);
+      return null;
+    };
 
-  + export const headers: HeadersFunction = (headersArgs) => {
-  +   return boundary.headers(headersArgs);
-  + };
-  ```
+   + export const headers: HeadersFunction = (headersArgs) => {
+   +   return boundary.headers(headersArgs);
+   + };
+   ```
 
-  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bea0106e296214e77f5bc626001b63e34199a529)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bea0106e296214e77f5bc626001b63e34199a529)
 
 4. (Optional) Update silent config by replacing its content:
 
-  `.eslintrc.cjs`
+   `.eslintrc.cjs`
 
-  ```javascript
-  /** @type {import('eslint').Linter.Config} */
-  module.exports = {
-   root: true,
-   parserOptions: {
-     ecmaVersion: 'latest',
-     sourceType: 'module',
-     ecmaFeatures: {
-       jsx: true,
+   ```javascript
+   /** @type {import('eslint').Linter.Config} */
+   module.exports = {
+     root: true,
+     parserOptions: {
+       ecmaVersion: 'latest',
+       sourceType: 'module',
+       ecmaFeatures: {
+         jsx: true,
+       },
      },
-   },
-   env: {
-     browser: true,
-     commonjs: true,
-     es6: true,
-   },
-   ignorePatterns: ['!**/.server', '!**/.client'],
+     env: {
+       browser: true,
+       commonjs: true,
+       es6: true,
+     },
+     ignorePatterns: ['!**/.server', '!**/.client'],
 
-   // Base config
-   extends: ['eslint:recommended'],
+     // Base config
+     extends: ['eslint:recommended'],
 
-   overrides: [
-     // React
-     {
-       files: ['**/*.{js,jsx,ts,tsx}'],
-       plugins: ['react', 'jsx-a11y'],
-       extends: [
-         'plugin:react/recommended',
-         'plugin:react/jsx-runtime',
-         'plugin:react-hooks/recommended',
-         'plugin:jsx-a11y/recommended',
-       ],
-       settings: {
-         react: {
-           version: 'detect',
-         },
-         formComponents: ['Form'],
-         linkComponents: [
-           {name: 'Link', linkAttribute: 'to'},
-           {name: 'NavLink', linkAttribute: 'to'},
+     overrides: [
+       // React
+       {
+         files: ['**/*.{js,jsx,ts,tsx}'],
+         plugins: ['react', 'jsx-a11y'],
+         extends: [
+           'plugin:react/recommended',
+           'plugin:react/jsx-runtime',
+           'plugin:react-hooks/recommended',
+           'plugin:jsx-a11y/recommended',
          ],
-         'import/resolver': {
-           typescript: {},
-         },
-       },
-     },
-
-     // Typescript
-     {
-       files: ['**/*.{ts,tsx}'],
-       plugins: ['@typescript-eslint', 'import'],
-       parser: '@typescript-eslint/parser',
-       settings: {
-         'import/internal-regex': '^~/',
-         'import/resolver': {
-           node: {
-             extensions: ['.ts', '.tsx'],
+         settings: {
+           react: {
+             version: 'detect',
            },
-           typescript: {
-             alwaysTryTypes: true,
+           formComponents: ['Form'],
+           linkComponents: [
+             {name: 'Link', linkAttribute: 'to'},
+             {name: 'NavLink', linkAttribute: 'to'},
+           ],
+           'import/resolver': {
+             typescript: {},
            },
          },
        },
-       extends: [
-         'plugin:@typescript-eslint/recommended',
-         'plugin:import/recommended',
-         'plugin:import/typescript',
-       ],
-     },
 
-     // Node
-     {
-       files: ['.eslintrc.cjs'],
-       env: {
-         node: true,
+       // Typescript
+       {
+         files: ['**/*.{ts,tsx}'],
+         plugins: ['@typescript-eslint', 'import'],
+         parser: '@typescript-eslint/parser',
+         settings: {
+           'import/internal-regex': '^~/',
+           'import/resolver': {
+             node: {
+               extensions: ['.ts', '.tsx'],
+             },
+             typescript: {
+               alwaysTryTypes: true,
+             },
+           },
+         },
+         extends: [
+           'plugin:@typescript-eslint/recommended',
+           'plugin:import/recommended',
+           'plugin:import/typescript',
+         ],
        },
-     },
-   ],
-  };
-  ```
 
-  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/34214f998de24a000d281d7ee89f3b4da2277f1a)
+       // Node
+       {
+         files: ['.eslintrc.cjs'],
+         env: {
+           node: true,
+         },
+       },
+     ],
+   };
+   ```
+
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/34214f998de24a000d281d7ee89f3b4da2277f1a)
 
 ### Upgrade to React Router
 
@@ -260,173 +260,173 @@ These steps are described in the [official upgrade from Remix guide](https://rea
 
 1. Swap to React Router. First run the codemod:
 
-  ```bash
-  npx codemod remix/2/react-router/upgrade && npm install
-  ```
+   ```bash
+   npx codemod remix/2/react-router/upgrade && npm install
+   ```
 
-  Now update the `reactRouter()` config to remove future flags:
+   Now update the `reactRouter()` config to remove future flags:
 
-  `vite.config.ts`
+   `vite.config.ts`
+ 
+   ```diff
+   - reactRouter({
+   -   ignoredRouteFiles: ["**/.*"],
+   -   future: {
+   -     v3_fetcherPersist: true,
+   -     v3_relativeSplatPath: true,
+   -     v3_throwAbortReason: true,
+   -     v3_lazyRouteDiscovery: true,
+   -     v3_singleFetch: true,
+   -     v3_routeConfig: true,
+   -   },
+   - }),
+   + reactRouter()
+   ```
 
-  ```diff
-  - reactRouter({
-  -   ignoredRouteFiles: ["**/.*"],
-  -   future: {
-  -     v3_fetcherPersist: true,
-  -     v3_relativeSplatPath: true,
-  -     v3_throwAbortReason: true,
-  -     v3_lazyRouteDiscovery: true,
-  -     v3_singleFetch: true,
-  -     v3_routeConfig: true,
-  -   },
-  - }),
-  + reactRouter()
-  ```
-
-  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/ad2a4e6fd77d3ae4fd4d15974371e367a8708c81), 99% of which are created by the codemod.
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/ad2a4e6fd77d3ae4fd4d15974371e367a8708c81), 99% of which are created by the codemod.
 
 2. Tell the Shopify CLI how to build your app.
 
-  `shopify.web.toml`
+   `shopify.web.toml`
 
-  ```diff
-  - name = "remix"
-  + name = "React Router"
+   ```diff
+   - name = "remix"
+   + name = "React Router"
 
-  [commands]
+   [commands]
    predev = "npx prisma generate"
-  - dev = "npx prisma migrate deploy && npm exec remix vite:dev"
-  + dev = "npx prisma migrate deploy && npm exec react-router dev"
-  ```
+   - dev = "npx prisma migrate deploy && npm exec remix vite:dev"
+   + dev = "npx prisma migrate deploy && npm exec react-router dev"
+   ```
 
-  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bd7435ab89b9baeaff131e4e98d66850fc10f2cc)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bd7435ab89b9baeaff131e4e98d66850fc10f2cc)
 
 3. React Router can automatically generate types for your routes. Let's make sure the app is setup for that now:
 
-  `.gitignore`
+   `.gitignore`
 
-  ```diff
-  + # Hide files auto-generated by react router
-  + .react-router/
-  ```
+   ```diff
+   + # Hide files auto-generated by react router
+   + .react-router/
+   ```
 
-  `env.d.ts`
+   `env.d.ts`
 
-  ```diff
-  - /// <reference types="@remix-run/node" />
-  + /// <reference types="@react-router/node" />
-  ```
+   ```diff
+   - /// <reference types="@remix-run/node" />
+   + /// <reference types="@react-router/node" />
+   ```
 
-  `tsconfig.json`
+   `tsconfig.json`
 
-  ```diff
-  -  "include": ["env.d.ts", "**/*.ts", "**/*.tsx"],
-  +  "include": ["env.d.ts", "**/*.ts", "**/*.tsx", ".react-router/types/**/*"],
-    "compilerOptions": {
-  -    "types": ["@remix-run/node", "vite/client"]
-  +    "types": ["@react-router/node", "vite/client"],
-  +    "rootDirs": [".", "./.react-router/types"]
-    }
-  ```
+   ```diff
+   -  "include": ["env.d.ts", "**/*.ts", "**/*.tsx"],
+   +  "include": ["env.d.ts", "**/*.ts", "**/*.tsx", ".react-router/types/**/*"],
+     "compilerOptions": {
+   -    "types": ["@remix-run/node", "vite/client"]
+   +    "types": ["@react-router/node", "vite/client"],
+   +    "rootDirs": [".", "./.react-router/types"]
+     }
+   ```
 
-  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/commit/a65aa5da055d1c38ab91c81c23f603634b6c94e9)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/commit/a65aa5da055d1c38ab91c81c23f603634b6c94e9)
 
-### Swap Shopify app Remix
+### Swap shopify app remix
 
 Now that React Router is set up it's time to swap `@shopify/shopify-app-remix` for `@shopify/shopify-app-react-router`.
 
 1. Swap dependencies:
 
-  `package.json`
+   `package.json`
 
-  ```diff
-  - "@shopify/shopify-app-remix": "^3.7.0",
-  + @shopify/shopify-app-react-router": "0.1.1",
-  ```
+   ```diff
+   - "@shopify/shopify-app-remix": "^3.7.0",
+   + @shopify/shopify-app-react-router": "0.1.1",
+   ```
 
-  `app/shopify.server.ts`
+   `app/shopify.server.ts`
 
-  ```diff
-  - import "@shopify/shopify-app-remix/adapters/node";
-  - import { ApiVersion, AppDistribution, shopifyApp} from "@shopify/shopify-app-remix/server";
-  + import "@shopify/shopify-app-react-router/adapters/node";
-  + import { ApiVersion, AppDistribution, shopifyApp} from "@shopify/shopify-app-react-router/server";
-  ```
+   ```diff
+   - import "@shopify/shopify-app-remix/adapters/node";
+   - import { ApiVersion, AppDistribution, shopifyApp} from "@shopify/shopify-app-remix/server";
+   + import "@shopify/shopify-app-react-router/adapters/node";
+   + import { ApiVersion, AppDistribution, shopifyApp} from "@shopify/shopify-app-react-router/server";
+   ```
 
-  `app/routes/**.tsx`
+   `app/routes/**.tsx`
 
-  ```diff
-  - import { boundary } from "@shopify/shopify-app-remix/server";
-  + import { boundary } from "@shopify/shopify-app-react-router/server";
-  ```
+   ```diff
+   - import { boundary } from "@shopify/shopify-app-remix/server";
+   + import { boundary } from "@shopify/shopify-app-react-router/server";
+   ```
 
-  `app/routes/auth.login/error.server.tsx`
+   `app/routes/auth.login/error.server.tsx`
 
 
-  ```diff
-  - import type { LoginError } from "@shopify/shopify-app-remix/server";
-  - import { LoginErrorType } from "@shopify/shopify-app-remix/server";
-  + import type { LoginError } from "@shopify/shopify-app-react-router/server";
-  + import { LoginErrorType } from "@shopify/shopify-app-react-router/server";
-  ```
+   ```diff
+   - import type { LoginError } from "@shopify/shopify-app-remix/server";
+   - import { LoginErrorType } from "@shopify/shopify-app-remix/server";
+   + import type { LoginError } from "@shopify/shopify-app-react-router/server";
+   + import { LoginErrorType } from "@shopify/shopify-app-react-router/server";
+   ```
 
-  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bc33c46dfac3432fbc1d6ef23f694b9278b76c44)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bc33c46dfac3432fbc1d6ef23f694b9278b76c44)
 
 2. Previously the Remix package exported an `AppProvider` that configured App Bridge and Polaris. Given how simple App Bridge has become and how simple Polaris Web Components are, this no longer makes sense. Let's configure App Bridge and Polaris Web Components:
 
-  `app/routes/app.tsx`
-
-  ```diff
-  - import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
-  - export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
-
-  - <AppProvider isEmbeddedApp apiKey={apiKey}>
-  + <AppProvider embedded apiKey={apiKey}>
-  ```
-
-  Make sure to include any custom code you added to `app.tsx` like `NavMenu` items.
-
-  `app/routes/auth.login/route.tsx`
-
-  ```diff
-  import {
-  - AppProvider as PolarisAppProvider,
-   Button,
-   Card,
-   FormLayout,
-   Page,
-   Text,
-   TextField,
-  } from "@shopify/polaris";
-  - import polarisTranslations from "@shopify/polaris/locales/en.json";
-  - import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
-  + import { AppProvider } from "@shopify/shopify-app-react-router/react";
-
-  - export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
-
-  export const loader = async ({ request }: LoaderFunctionArgs) => {
-    const errors = loginErrorMessage(await login(request));
-  -  return { errors, polarisTranslations };
-  +  return { errors };
-  };
-
-  export default function Auth() {
-   return (
-  -   <PolarisAppProvider i18n={loaderData.polarisTranslations}>
-  +   <AppProvider embedded={false}>
-      
-  -   </AppProvider>
-  +   </>
-   );
-  }
-  ```
-
-  `package.json`
+   `app/routes/app.tsx`
 
    ```diff
-   "dependencies": {
-   +  "@shopify/app-bridge-ui-types": "^0.1.1",
-   },
+   - import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
+   - export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
+
+   - <AppProvider isEmbeddedApp apiKey={apiKey}>
+   + <AppProvider embedded apiKey={apiKey}>
+   ```
+
+   Make sure to include any custom code you added to `app.tsx` like `NavMenu` items.
+
+   `app/routes/auth.login/route.tsx`
+
+   ```diff
+   import {
+   - AppProvider as PolarisAppProvider,
+     Button,
+     Card,
+     FormLayout,
+     Page,
+     Text,
+     TextField,
+   } from "@shopify/polaris";
+   - import polarisTranslations from "@shopify/polaris/locales/en.json";
+   - import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
+   + import { AppProvider } from "@shopify/shopify-app-react-router/react";
+
+   - export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
+
+   export const loader = async ({ request }: LoaderFunctionArgs) => {
+     const errors = loginErrorMessage(await login(request));
+   -  return { errors, polarisTranslations };
+   +  return { errors };
+   };
+
+   export default function Auth() {
+     return (
+   -   <PolarisAppProvider i18n={loaderData.polarisTranslations}>
+   +   <AppProvider embedded={false}>
+      
+   -   </AppProvider>
+   +   </>
+    );
+   }
+   ```
+
+   `package.json`
+
+   ```diff
+     "dependencies": {
+    +  "@shopify/app-bridge-ui-types": "^0.1.1",
+     },
    ```
 
    A [commit that shows these changes](https://github.com/Shopify/shopify-app-template-react-router/commit/eb8a958c9416cf54cfbbef5ee9b8da54c7af8908)
@@ -447,55 +447,56 @@ First update `app/routes/auth.login/route.tsx`
 -  TextField,
 - } from "@shopify/polaris";
 
-export default function Auth() {More actions
- const loaderData = useLoaderData<typeof loader>();
- const actionData = useActionData<typeof action>();
- const [shop, setShop] = useState("");
- const { errors } = actionData || loaderData;
+export default function Auth() {
+  const loaderData = useLoaderData<typeof loader>();
+  const actionData = useActionData<typeof action>();
+  const [shop, setShop] = useState("");
+  const { errors } = actionData || loaderData;
 
- return (
-  <AppProvider embedded={false}>
--    <Page>Add commentMore actions
--      <Card>
--        <Form method="post">
--          <FormLayout>
--            <Text variant="headingMd" as="h2">
--              Log in
--            </Text>
--            <TextField
--              type="text"
--              name="shop"
--              label="Shop domain"
--              helpText="example.myshopify.com"
--              value={shop}
--              onChange={setShop}
--              autoComplete="on"
--              error={errors.shop}
--            />
--            <Button submit>Log in</Button>
--          </FormLayout>
--        </Form>
--      </Card>
--    </Page>
-+  <s-page>Add commentMore actions
-+    <Form method="post">
-+      <s-section heading="Log in">
-+        <s-text-field
-+          type="text"
-+          name="shop"
-+          label="Shop domain"
-+          helpText="example.myshopify.com"
-+          value={shop}
-+          onChange={setShop}
-+          autoComplete="on"
-+          error={errors.shop}
-+        ></s-text-field>
-+        <s-button submit>Log in</s-button>
-+      </s-section>
-+    </Form>
-  </s-page>
-</AppProvider>
-)
+  return (
+    <AppProvider embedded={false}>
+-     <Page>Add commentMore actions
+-       <Card>
+-         <Form method="post">
+-           <FormLayout>
+-             <Text variant="headingMd" as="h2">
+-               Log in
+-             </Text>
+-             <TextField
+-               type="text"
+-               name="shop"
+-               label="Shop domain"
+-               helpText="example.myshopify.com"
+-               value={shop}
+-               onChange={setShop}
+-               autoComplete="on"
+-               error={errors.shop}
+-             />
+-             <Button submit>Log in</Button>
+-           </FormLayout>
+-         </Form>
+-       </Card>
+-     </Page>
++     <s-page>Add commentMore actions
++       <Form method="post">
++         <s-section heading="Log in">
++           <s-text-field
++             type="text"
++             name="shop"
++             label="Shop domain"
++             helpText="example.myshopify.com"
++             value={shop}
++             onChange={setShop}
++             autoComplete="on"
++             error={errors.shop}
++           ></s-text-field>
++           <s-button submit>Log in</s-button>
++         </s-section>
++       </Form>
++     </s-page>
+    </AppProvider>
+  )
+}
 ```
 
 Then upgrade your custom UI to Polaris Web components. Some resource to help:
