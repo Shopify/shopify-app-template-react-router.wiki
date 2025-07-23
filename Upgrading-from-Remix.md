@@ -338,7 +338,7 @@ These steps are described in the [official upgrade from Remix guide](https://rea
 
    A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/ad2a4e6fd77d3ae4fd4d15974371e367a8708c81), 99% of which are created by the codemod.
 
-2. Tell the Shopify CLI how to build your app.
+3. Tell the Shopify CLI how to build your app.
 
    `shopify.web.toml`
 
