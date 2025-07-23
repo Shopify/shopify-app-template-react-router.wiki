@@ -488,72 +488,98 @@ Now that React Router is set up it's time to swap `@shopify/shopify-app-remix` f
 
 You are ready to upgrade your UI to Polaris Web Components. 
 
-First update `app/routes/auth.login/route.tsx`
+1. Update the login route:
 
-```diff
-- import {
--  Button,
--  Card,
--  FormLayout,
--  Page,
--  Text,
--  TextField,
-- } from "@shopify/polaris";
+   `app/routes/auth.login/route.tsx`:
 
-export default function Auth() {
-  const loaderData = useLoaderData<typeof loader>();
-  const actionData = useActionData<typeof action>();
-  const [shop, setShop] = useState("");
-  const { errors } = actionData || loaderData;
+   ```diff
+   - import {
+   -  Button,
+   -  Card,
+   -  FormLayout,
+   -  Page,
+   -  Text,
+   -  TextField,
+   - } from "@shopify/polaris";
 
-  return (
-    <AppProvider embedded={false}>
--     <Page>Add commentMore actions
--       <Card>
--         <Form method="post">
--           <FormLayout>
--             <Text variant="headingMd" as="h2">
--               Log in
--             </Text>
--             <TextField
--               type="text"
--               name="shop"
--               label="Shop domain"
--               helpText="example.myshopify.com"
--               value={shop}
--               onChange={setShop}
--               autoComplete="on"
--               error={errors.shop}
--             />
--             <Button submit>Log in</Button>
--           </FormLayout>
--         </Form>
--       </Card>
--     </Page>
-+     <s-page>Add commentMore actions
-+       <Form method="post">
-+         <s-section heading="Log in">
-+           <s-text-field
-+             type="text"
-+             name="shop"
-+             label="Shop domain"
-+             helpText="example.myshopify.com"
-+             value={shop}
-+             onChange={setShop}
-+             autoComplete="on"
-+             error={errors.shop}
-+           ></s-text-field>
-+           <s-button submit>Log in</s-button>
-+         </s-section>
-+       </Form>
-+     </s-page>
-    </AppProvider>
-  )
-}
-```
+   export default function Auth() {
+     const loaderData = useLoaderData<typeof loader>();
+     const actionData = useActionData<typeof action>();
+     const [shop, setShop] = useState("");
+     const { errors } = actionData || loaderData;
 
-Then upgrade your custom UI to Polaris Web components. Some resource to help:
+     return (
+       <AppProvider embedded={false}>
+   -     <Page>Add commentMore actions
+   -       <Card>
+   -         <Form method="post">
+   -           <FormLayout>
+   -             <Text variant="headingMd" as="h2">
+   -               Log in
+   -             </Text>
+   -             <TextField
+   -               type="text"
+   -               name="shop"
+   -               label="Shop domain"
+   -               helpText="example.myshopify.com"
+   -               value={shop}
+   -               onChange={setShop}
+   -               autoComplete="on"
+   -               error={errors.shop}
+   -             />
+   -             <Button submit>Log in</Button>
+   -           </FormLayout>
+   -         </Form>
+   -       </Card>
+   -     </Page>
+   +     <s-page>
+   +       <Form method="post">
+   +         <s-section heading="Log in">
+   +           <s-text-field
+   +             type="text"
+   +             name="shop"
+   +             label="Shop domain"
+   +             helpText="example.myshopify.com"
+   +             value={shop}
+   +             onChange={setShop}
+   +             autoComplete="on"
+   +             error={errors.shop}
+   +           ></s-text-field>
+   +           <s-button submit>Log in</s-button>
+   +         </s-section>
+   +       </Form>
+   +     </s-page>
+       </AppProvider>
+     )
+   }
+   ```
+
+2. Add types for Polaris Web Components:
+
+   `.eslintrc.cjs`:
+
+   ```diff
+   + rules: {
+   +   "react/no-unknown-property": ["error", { ignore: ["variant"] }],
+   + }   
+   ```
+
+   `tsconfig.json`:
+
+   ```diff
+   -   "types": ["@react-router/node", "vite/client"],
+   +   "types": ["@react-router/node", "vite/client", "@shopify/app-bridge-ui-types"],
+   ```
+
+   `package.json`:
+
+   ```diff
+   "devDependencies": {
+   +  "@shopify/app-bridge-ui-types": "^0.2.1",
+   ```
+   
+With common changes done, you should upgrade your custom UI from Polaris React to Polaris Web components. Some resource to help:
 
 - [Polaris web components](https://shopify.dev/docs/api/app-home/using-polaris-components#custom-layout)
-- [Upgrading the QR Code example app](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/e66466f5f6da5f183e60b104021cd6be81672203) from Polaris React to Polaris Web Components.
-- [Upgrading the App template](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/f41a58098bee5044bf8c608bbf7392c35a3d7927) from Polaris React to Polaris Web Components.
+- [Upgrading the QR Code example app](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/6a5a65829c5055ac2349ff6a2c726f5d263ea895) from Polaris React to Polaris Web Components.
+- [Upgrading the App template](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/1780dd67073738754a430f627022222d77524dbf) from Polaris React to Polaris Web Components.
