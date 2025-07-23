@@ -341,7 +341,7 @@ Now that React Router is set up it's time to swap `@shopify/shopify-app-remix` f
 
   ```diff
   - "@shopify/shopify-app-remix": "^3.7.0",
-  + @shopify/shopify-app-react-router": "0.0.0",
+  + @shopify/shopify-app-react-router": "0.1.1",
   ```
 
   `app/shopify.server.ts`
