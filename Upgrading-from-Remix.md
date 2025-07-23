@@ -141,7 +141,7 @@ Depending on when your app was created, you may be able to skip some of these st
          v3_relativeSplatPath: true,
          v3_throwAbortReason: true,
          v3_lazyRouteDiscovery: true,
-   +      v3_singleFetch: true,
+   +     v3_singleFetch: true,
          v3_routeConfig: true,
        },
      })
@@ -168,7 +168,7 @@ Depending on when your app was created, you may be able to skip some of these st
 
    A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/3f41454741bfd3dee628176ff7949d239aa6e0ae)
 
-4. If your app uses `json()` from  `@remix-run/node` in loaders or actions you should remove that now:
+4. If your app uses `json()` in loaders or actions you should remove that now:
 
    `app/routes/**/*.tsx`:
 
@@ -187,6 +187,8 @@ Depending on when your app was created, you may be able to skip some of these st
    +  return {some: "data"}
    }
    ```
+
+   Make sure to remove replace `return json(data) with `return data` in every loader or action inside `app/routes/`
 
 5. (Optional) Update eslint config by replacing its content:
 
@@ -316,6 +318,16 @@ These steps are described in the [official upgrade from Remix guide](https://rea
    ```bash
    npx codemod remix/2/react-router/upgrade && npm install
    ```
+
+   Make sure `app/routes.ts` is configured correctly:
+
+   ```ts
+   import { flatRoutes } from "@react-router/fs-routes";
+
+   export default flatRoutes();
+   ``` 
+
+   Alternatively you can migrate [declaring routes explicitly](https://reactrouter.com/start/framework/routing).
 
    Now update the `reactRouter()` config to remove future flags:
 
