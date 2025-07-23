@@ -147,7 +147,8 @@ Depending on when your app was created, you may be able to skip some of these st
      })
    ```
 
-   **Single fetch changes how Response headers are managed. Because Shopify app's frequently send Responses with specific headers you must make sure to always include a headers export in **every** route that calls `authenticate.admin(request)`**.
+   **IMPORTANT:**
+   Single fetch changes how Response headers are managed. Because Shopify app's frequently send Responses with specific headers you must make sure to always include a headers export in **every** route that calls `authenticate.admin(request)`.
 
    `/app/routes/**.tsx`
 
@@ -167,7 +168,27 @@ Depending on when your app was created, you may be able to skip some of these st
 
    A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/3f41454741bfd3dee628176ff7949d239aa6e0ae)
 
-4. (Optional) Update eslint config by replacing its content:
+4. If your app uses `json()` from  `@remix-run/node` in loaders or actions you should remove that now:
+
+   `app/routes/**/*.tsx`:
+
+   ```diff
+   - import { json } from "@remix-run/node";
+
+   export const loader = async ({ request }) => {
+
+   -  return json({some: "data"})
+   +  return {some: "data"}
+   }
+
+   export const action = async ({ request }) => {
+
+   -  return json({some: "data"})
+   +  return {some: "data"}
+   }
+   ```
+
+5. (Optional) Update eslint config by replacing its content:
 
    Here is the `.eslintrc.cjs` we recommend:
 
@@ -254,7 +275,7 @@ Depending on when your app was created, you may be able to skip some of these st
 
    This [commit shows these changes](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/25ebf46de96402249b42cfd8b7ee871d819eac3f)
 
-5. (Optional) Update the tsconfig
+6. (Optional) Update the tsconfig
 
    Here is the tsconfig we recommend:
 
