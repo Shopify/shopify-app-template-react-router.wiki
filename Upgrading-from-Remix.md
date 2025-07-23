@@ -89,7 +89,7 @@ If your app was created after February 21st 2024, or you have already adopted Vi
 If your app was created before February 21st 2024, you may need to adopt Vite. Here are some resources to follow:
 
 - [Migrate your Remix app to Vite](https://github.com/Shopify/shopify-app-template-remix/wiki/Migrate-your-Remix-app-to-Vite) explains how to migrate a Shopify Remix app to Vite.
-- [This commit](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/38e25acce0c0979c19ecb899235eac28d17332ed) shows how to apply these changes.
+- [This commit](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/831baeb2ba7a4acfc81f6ca39b2589412353cd1e) shows how to apply these changes.
 - [The official docs](https://remix.run/docs/en/main/start/future-flags#adopt-the-vite-plugin) that describe this change.
 
 ### Adopt future flags
@@ -336,7 +336,7 @@ These steps are described in the [official upgrade from Remix guide](https://rea
    + reactRouter()
    ```
 
-   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/ad2a4e6fd77d3ae4fd4d15974371e367a8708c81), 99% of which are created by the codemod.
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/63da5e3512541e7d118885c69a3efbf614745eb7), 99% of which are created by the codemod.
 
 3. Tell the Shopify CLI how to build your app.
 
@@ -352,7 +352,7 @@ These steps are described in the [official upgrade from Remix guide](https://rea
    + dev = "npx prisma migrate deploy && npm exec react-router dev"
    ```
 
-   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bd7435ab89b9baeaff131e4e98d66850fc10f2cc)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bf927499aebdc344876230bd7fdda5a188c18cda)
 
 3. React Router can automatically generate types for your routes. Let's make sure the app is setup for that now:
 
@@ -382,7 +382,7 @@ These steps are described in the [official upgrade from Remix guide](https://rea
      }
    ```
 
-   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/commit/a65aa5da055d1c38ab91c81c23f603634b6c94e9)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/f8fcae917ec3c129577bf066da4ea84893ca3156)
 
 ### Swap shopify app remix
 
@@ -423,9 +423,9 @@ Now that React Router is set up it's time to swap `@shopify/shopify-app-remix` f
    + import { LoginErrorType } from "@shopify/shopify-app-react-router/server";
    ```
 
-   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bc33c46dfac3432fbc1d6ef23f694b9278b76c44)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/8dfe31833fbf2ec92b059628c546bfb71d8a9d59)
 
-2. Previously the Remix package exported an `AppProvider` that configured App Bridge and Polaris. Given how simple App Bridge has become and how simple Polaris Web Components are, this no longer makes sense. Let's configure App Bridge and Polaris Web Components:
+2. The React Router package uses App Bridge and Polaris Web Components, rather than Polaris React. Let's configure App Bridge and Polaris Web Components:
 
    `app/routes/app.tsx`
 
@@ -482,7 +482,7 @@ Now that React Router is set up it's time to swap `@shopify/shopify-app-remix` f
      },
    ```
 
-   A [commit that shows these changes](https://github.com/Shopify/shopify-app-template-react-router/commit/eb8a958c9416cf54cfbbef5ee9b8da54c7af8908)
+   A [commit that shows these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/0dbed2e1162f732b18e1ac8b46ebea7d7eaa7e95)
 
 ### Upgrade your UI to Polaris Web Components
 
