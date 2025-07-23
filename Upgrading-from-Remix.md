@@ -100,23 +100,23 @@ Depending on when your app was created, you may be able to skip some of these st
 
 1. Remove `installGlobals`:
 
-  `vite.config.ts`
+   `vite.config.ts`
 
-  ```diff
-  - import { installGlobals } from "@remix-run/node";
-  - installGlobals({ nativeFetch: true });
-  ```
+   ```diff
+   - import { installGlobals } from "@remix-run/node";
+   - installGlobals({ nativeFetch: true });
+   ```
 
-  `package.json`
+   `package.json`
 
-  ```diff
-   "engines": {
-  -    "node": "^18.20 || ^20.10 || >=21.0.0"
-  +    "node": ">=20.10"
-   },
-  ```
+   ```diff
+    "engines": {
+   -    "node": "^18.20 || ^20.10 || >=21.0.0"
+   +    "node": ">=20.10"
+    },
+   ```
 
-  A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/57d0d368bbecd20b007bf57a22ca84e8268fb06d)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/57d0d368bbecd20b007bf57a22ca84e8268fb06d)
 
 2. Update the tsconfig:
 
