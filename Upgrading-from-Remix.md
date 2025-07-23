@@ -116,7 +116,7 @@ Depending on when your app was created, you may be able to skip some of these st
     },
    ```
 
-   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/57d0d368bbecd20b007bf57a22ca84e8268fb06d)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/2951c312135be1c308062c780842705369783eeb)
 
 2. Update the tsconfig:
 
@@ -127,7 +127,7 @@ Depending on when your app was created, you may be able to skip some of these st
    +  "types": ["@remix-run/node", "vite/client"]
    ```
 
-   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/726d6ff5a15fa903d949c717975a17c35c2183d1)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/86dbb68d30237c1720a591db6d105e434c1e2fe5)
 
 3. Adopt `v3_singleFetch`:
 
@@ -147,7 +147,7 @@ Depending on when your app was created, you may be able to skip some of these st
      })
    ```
 
-   Single fetch changes how Response headers are managed. Because Shopify app's frequently send Responses with specific headers you must make sure to always include a headers export in **every** route that calls `authenticate.admin(request)`.
+   **Single fetch changes how Response headers are managed. Because Shopify app's frequently send Responses with specific headers you must make sure to always include a headers export in **every** route that calls `authenticate.admin(request)`**.
 
    `/app/routes/**.tsx`
 
@@ -165,7 +165,7 @@ Depending on when your app was created, you may be able to skip some of these st
    + };
    ```
 
-   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bea0106e296214e77f5bc626001b63e34199a529)
+   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/3f41454741bfd3dee628176ff7949d239aa6e0ae)
 
 4. (Optional) Update eslint config by replacing its content:
 
@@ -252,7 +252,39 @@ Depending on when your app was created, you may be able to skip some of these st
    };
    ```
 
-   A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/34214f998de24a000d281d7ee89f3b4da2277f1a)
+   This [commit shows these changes](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/25ebf46de96402249b42cfd8b7ee871d819eac3f)
+
+5. (Optional) Update the tsconfig
+
+   Here is the tsconfig we recommend:
+
+   ```json
+   {
+     "include": ["**/*.js", "**/*.jsx", "**/*.ts", "**/*.tsx"],
+     "compilerOptions": {
+       "lib": ["DOM", "DOM.Iterable", "ES2019"],
+       "isolatedModules": true,
+       "esModuleInterop": true,
+       "jsx": "react-jsx",
+       "moduleResolution": "node16",
+       "resolveJsonModule": true,
+       "target": "ES2019",
+       "strict": true,
+       "allowJs": true,
+       "checkJs": true,
+       "noImplicitAny": false,
+       "forceConsistentCasingInFileNames": true,
+       "baseUrl": ".",
+       "paths": {
+         "~/*": ["./app/*"]
+       },
+       "types": [
+         "@shopify/app-bridge-types"
+       ],
+       "noEmit": true
+     }
+   }
+   ```
 
 ### Upgrade to React Router
 
