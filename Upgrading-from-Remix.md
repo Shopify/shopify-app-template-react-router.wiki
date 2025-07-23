@@ -167,7 +167,7 @@ Depending on when your app was created, you may be able to skip some of these st
 
    A [commit showing these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/bea0106e296214e77f5bc626001b63e34199a529)
 
-4. (Optional) Update silent config by replacing its content:
+4. (Optional) Update eslint config by replacing its content:
 
    `.eslintrc.cjs`
 
