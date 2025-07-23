@@ -169,7 +169,7 @@ Depending on when your app was created, you may be able to skip some of these st
 
 4. (Optional) Update eslint config by replacing its content:
 
-   `.eslintrc.cjs`
+   Here is the `.eslintrc.cjs` we recommend:
 
    ```javascript
    /** @type {import('eslint').Linter.Config} */
