@@ -480,8 +480,8 @@ Now that React Router is set up it's time to swap `@shopify/shopify-app-remix` f
    -   <PolarisAppProvider i18n={loaderData.polarisTranslations}>
    +   <AppProvider embedded={false}>
       
-   -   </AppProvider>
-   +   </>
+   -   </PolarisAppProvider>
+   +   </AppProvider>
     );
    }
    ```
@@ -489,9 +489,9 @@ Now that React Router is set up it's time to swap `@shopify/shopify-app-remix` f
    `package.json`
 
    ```diff
-     "dependencies": {
-    +  "@shopify/app-bridge-ui-types": "^0.1.1",
-     },
+   "dependencies": {
+   + "@shopify/app-bridge-ui-types": "^0.1.1",
+   },
    ```
 
    A [commit that shows these changes](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/0dbed2e1162f732b18e1ac8b46ebea7d7eaa7e95)
