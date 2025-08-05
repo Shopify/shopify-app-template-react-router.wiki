@@ -73,3 +73,19 @@ An example set up in Typescript could look like
    return boundary.headers(headersArgs);
  };
 ```
+
+With this set up you can use both Polaris React and Polaris web components within your routes.
+```tsx
+      <s-section heading="Polaris React Components Integration">
+        <s-paragraph>
+          The table below demonstrates using Polaris React components
+          (IndexTable) alongside Polaris web components in the same app.
+        </s-paragraph>
+      </s-section>
+      {/* Polaris React Components */}
+      <Box paddingBlockStart="400">
+        <Card>
+          <IndexTableExample />
+        </Card>
+      </Box>
+```
