@@ -327,7 +327,7 @@ These steps are described in the [official upgrade from Remix guide](https://rea
    export default flatRoutes();
    ``` 
 
-   Alternatively you can migrate [declaring routes explicitly](https://reactrouter.com/start/framework/routing).
+   Alternatively you can migrate to [declaring routes explicitly](https://reactrouter.com/start/framework/routing).
 
    Now update the `reactRouter()` config to remove future flags:
 
