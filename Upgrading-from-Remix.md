@@ -596,6 +596,6 @@ With common changes done, you should upgrade your custom UI from Polaris React t
 - [Upgrading the QR Code example app](https://github.com/Shopify/example-app--qr-code--remix/pull/27/commits/bead872ca8c2d95a685b0682e74bdffec3955fc5) from Polaris React to Polaris Web Components.
 - [Upgrading the App template](https://github.com/Shopify/shopify-app-template-react-router/pull/1/commits/1780dd67073738754a430f627022222d77524dbf) from Polaris React to Polaris Web Components.
 
-We encourage you to migrate to Polaris web components.
+We encourage you to migrate to Polaris web components. Doing so will save you maintenance overhead in the long run as you'll be on an evergreen component library.
 
-To enable a gradual migration please see [this guide](https://github.com/Shopify/shopify-app-template-react-router/wiki/Using-both-Polaris-web-components--Polaris-React) on using both Polaris React and Polaris web components.
+If you prefer a gradual migration please see [this guide](https://github.com/Shopify/shopify-app-template-react-router/wiki/Using-both-Polaris-web-components--Polaris-React) on using both Polaris React and Polaris web components.  Note that this is suboptimal as it mixes different design versions and forces users to download both Polaris React and Polaris Web Components.
