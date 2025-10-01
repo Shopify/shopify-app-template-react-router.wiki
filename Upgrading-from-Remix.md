@@ -6,10 +6,6 @@
 - **Polaris web components:** RR package is all-in on [Polaris web components](https://shopify.dev/docs/api/app-home/using-polaris-components). These work nicely with React.
 - **A simpler package**: REST, non-embedded and `AppProxyForm` have low adoption and won't be ported from Remix.
 
-## Early access
-
-The July 2025 release is an early access release. Most apps will be fine to adopt React Router. If you encounter issues [please provide feedback](https://github.com/Shopify/shopify-app-template-react-router/issues).
-
 ## Why upgrade
 
 **It's very similar:** The RR package is a fork of the Remix package and the most commonly used API's are not changing.
@@ -80,7 +76,7 @@ If you prefer to see all the changes we've prepared 2 migration branches:
 - Most apps can use the [RR App template migration branch](https://github.com/Shopify/shopify-app-template-react-router/pull/1)
 - Use the [QR Code Example migration branch](https://github.com/Shopify/example-app--qr-code--remix/pull/27) if you don't have the `vite.config` file.
 
-Detailed instructions follow below
+Detailed instructions follow below. If you encounter issues [please provide feedback](https://github.com/Shopify/shopify-app-template-react-router/issues).
 
 ### Adopt Vite
 
